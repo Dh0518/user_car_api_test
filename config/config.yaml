@@ -1,0 +1,14 @@
+env:
+  base_url: "http://localhost:8080"
+  timeout: 5
+
+test_data:
+  valid_phone: "13800001234"
+  invalid_phone: "12345678901"
+  not_exist_id: 999999
+  created_phone: "13900001111"
+
+log:
+  level: "INFO"
+  dir: "logs"
+  file: "api_test.log"
