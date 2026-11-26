@@ -7,44 +7,55 @@
 ## 项目结构
 
 ```text
-user-api-test/
-├── api/
-│   ├── base_api.py
-│   └── lead_api.py
-├── data/
+user_car_api_test/
+├── common/
+│   ├── __init__.py
+│   ├── api_client.py
+│   └── logger.py
+├── config/
+│   ├── __init__.py
+│   ├── config.py
+│   └── config.yaml
+├── logs/
+│   ├── api_test.log
+│   └── pytest.log
+├── testdata/
+│   ├── __init__.py
 │   └── lead_data.py
 ├── tests/
+│   ├── __init__.py
+│   ├── conftest.py
+│   ├── test_followup.py
 │   ├── test_lead_create.py
 │   ├── test_lead_query.py
-│   ├── test_lead_update.py
-│   ├── test_lead_delete.py
-│   └── test_lifecycle.py
-├── utils/
-│   ├── logger.py
-│   └── assert_helper.py
-├── conftest.py
+│   ├── test_lead_scenario.py
+│   └── test_lead_update.py
+├── .gitignore
 ├── pytest.ini
-├── requirements.txt
-└── README.md
+├── report.html
+└── requirements.txt
 ```
 
-| 路径 | 说明 |
-| --- | --- |
-| `api/base_api.py` | 基础请求封装（统一处理日志、token） |
-| `api/lead_api.py` | 线索模块接口 |
-| `data/lead_data.py` | 数据构造工厂（build_lead） |
-| `tests/test_lead_create.py` | 新增线索 |
-| `tests/test_lead_query.py` | 查询线索 |
-| `tests/test_lead_update.py` | 更新线索 |
-| `tests/test_lead_delete.py` | 删除线索 |
-| `tests/test_lifecycle.py` | 完整生命周期场景 |
-| `utils/logger.py` | 日志配置 |
-| `utils/assert_helper.py` | 断言辅助 |
-| `conftest.py` | fixture 配置 |
-| `pytest.ini` | pytest 配置 |
-| `requirements.txt` | 依赖清单 |
+**目录说明**
 
-**分层原则**：数据、请求、断言三者分离。改接口只改 `api/`，改数据只改 `data/`，用例本身不动。
+- `common/api_client.py` — 基础请求封装（统一处理日志、token）
+- `common/logger.py` — 日志配置
+- `config/config.py` — 配置读取逻辑
+- `config/config.yaml` — 环境配置（域名、账号等）
+- `testdata/lead_data.py` — 测试数据构造工厂（build_lead）
+- `tests/conftest.py` — fixture 配置（登录态、前置数据、清理逻辑）
+- `tests/test_lead_create.py` — 新增线索
+- `tests/test_lead_query.py` — 查询线索
+- `tests/test_lead_update.py` — 更新线索
+- `tests/test_lead_scenario.py` — 完整生命周期场景
+- `tests/test_followup.py` — 跟进记录相关用例
+- `pytest.ini` — pytest 配置
+- `requirements.txt` — 依赖清单
+- `report.html` — HTML 测试报告
+- `logs/` — 运行日志
+
+**分层原则**：数据、请求、断言三者分离。改接口只改 `common/`，改数据只改 `testdata/`，用例本身不动。
+
 
 ## 环境搭建
 
